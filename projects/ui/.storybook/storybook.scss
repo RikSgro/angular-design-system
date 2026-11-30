@@ -1,0 +1,5 @@
+@use '../src/styles' as rs;
+
+@include rs.core();
+@include rs.utilities;
+
