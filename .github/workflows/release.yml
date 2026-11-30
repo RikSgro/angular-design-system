@@ -3,6 +3,11 @@ name: Release
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag della release da pubblicare (es. v0.1.0)'
+        required: true
 
 permissions:
   contents: read
@@ -31,7 +36,9 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkoout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag || github.sha }}
 
       - uses: actions/setup-node@v5
         with:
