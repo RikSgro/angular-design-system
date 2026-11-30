@@ -72,3 +72,38 @@ jobs:
             --title "chore(release): back-merge main into develop" \
             --body "Riporta in develop il commit di versione e changelog della release.")
           gh pr merge "$url" --auto --merge
+
+  storybook:
+    name: Pubblica Storybook
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ input.tag || github.sha }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build-storybook
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: storybook-static
+
+      - name: Deploy
+        id: deploy
+        uses: actions/deploy-pages@v4
