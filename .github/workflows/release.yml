@@ -65,7 +65,7 @@ jobs:
     steps:
       - name: Apri la PR main -> develop con auto-merge
         env:
-          GH-TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: |
           url=$(gh pr create --base develop --head main \
